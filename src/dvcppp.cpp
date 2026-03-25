@@ -198,6 +198,7 @@ int ProcessImage(const char* filename) {
         // heap buffer overflow
         memcpy(buff1, img.data, sizeof(img.data));
         delete[] buff1;
+        buff1 = nullptr;  // prevent use-after-free by nullifying pointer after deletion
 
         // double free
         if (size1 % 2 == 0) {
