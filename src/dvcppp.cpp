@@ -198,10 +198,11 @@ int ProcessImage(const char* filename) {
         // heap buffer overflow
         memcpy(buff1, img.data, sizeof(img.data));
         delete[] buff1;
+        buff1 = nullptr;
 
         // double free
         if (size1 % 2 == 0) {
-            delete[] buff1;  // double free vulnerability
+            delete[] buff1;  // buff1 is nullptr here; delete on nullptr is safe
         } else {
             // use after free
             if (size1 % 3 == 0) {
