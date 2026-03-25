@@ -168,7 +168,8 @@ void useAfterFreeExample() {
     std::cout << "Value before free: " << *ptr << std::endl;  // Output: 10
 
     delete ptr;  // Free the memory
-    *ptr = 20;   // Use-after-free: accessing memory after it has been deleted
+    ptr = nullptr;  // Nullify pointer after free to prevent use-after-free
+    // *ptr = 20;  // Removed: was use-after-free (accessing memory after deletion)
 }
 
 void stack_operation() {
