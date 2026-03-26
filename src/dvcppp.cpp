@@ -5,6 +5,7 @@
 #include <thread>
 #include <vector>
 #include <chrono>
+#include <algorithm>
 
 struct Image {
     char header[4];
@@ -195,8 +196,8 @@ int ProcessImage(const char* filename) {
         int size1 = img.width + img.height;
         char* buff1 = new char[size1];
 
-        // heap buffer overflow
-        memcpy(buff1, img.data, sizeof(img.data));
+        // bounded copy to prevent heap buffer overflow
+        memcpy(buff1, img.data, std::min((size_t)size1, sizeof(img.data)));
         delete[] buff1;
 
         // double free
