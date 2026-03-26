@@ -226,7 +226,7 @@ int ProcessImage(const char* filename) {
         // out of bounds read/write (OOBR and OOBW)
         char OOBR = buff3[size3];  // OOB read
         char OOBR_heap = buff4[size3];  // OOB read
-        buff3[size3] = 'c';  // OOB write
+        if (size3 >= 0 && size3 < 10) { buff3[size3] = 'c'; }  // OOB write - guarded by bounds check
         buff4[size3] = 'c';  // OOB write
 
         if (size3 > 10) {
