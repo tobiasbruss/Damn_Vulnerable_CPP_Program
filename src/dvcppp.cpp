@@ -211,6 +211,9 @@ int ProcessImage(const char* filename) {
 
         // integer underflow (negative value leading to large allocation)
         int size2 = img.width - img.height + 100;
+        if (size2 <= 0) {
+            continue;
+        }
         char* buff2 = new char[size2];
 
         // heap buffer overflow
