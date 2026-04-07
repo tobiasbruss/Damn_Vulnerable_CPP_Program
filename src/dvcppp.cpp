@@ -60,8 +60,8 @@ void improperMemcpyExample() {
     std::cout << "buffer1: " << buffer1 << std::endl;
     std::cout << "buffer2: " << buffer2 << std::endl;
 
-    // Vulnerable memcpy causing buffer overflow
-    memcpy(buffer2, buffer1, 10);  // This will overflow buffer2
+    // Fixed: limit copy to destination buffer size to prevent stack-based buffer overflow
+    memcpy(buffer2, buffer1, sizeof(buffer2));  // Copy only sizeof(buffer2) bytes to prevent overflow
 
     std::cout << "After memcpy:" << std::endl;
     std::cout << "buffer1: " << buffer1 << std::endl;
