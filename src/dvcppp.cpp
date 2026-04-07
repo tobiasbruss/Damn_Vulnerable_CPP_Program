@@ -191,8 +191,12 @@ int ProcessImage(const char* filename) {
         std::cout << "\n\tHeader\twidth\theight\tdata\r\n";
         std::cout << "\n\t" << img.header << "\t" << img.width << "\t" << img.height << "\t" << img.data << "\r\n";
 
-        // integer overflow
-        int size1 = img.width + img.height;
+        // integer overflow - fixed: use size_t and validate before allocation
+        if (img.width < 0 || img.height < 0) {
+            std::cerr << "Invalid image dimensions\n";
+            continue;
+        }
+        size_t size1 = static_cast<size_t>(img.width) + static_cast<size_t>(img.height);
         char* buff1 = new char[size1];
 
         // heap buffer overflow
